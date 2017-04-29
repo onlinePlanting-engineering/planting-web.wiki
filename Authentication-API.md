@@ -1,0 +1,132 @@
+authentication modes are supported:
+
+* Session (Disabled, due to conflict with TokenAuthentication)
+
+In this mode, you can post to `/api/users/login/` api with your `username`, `email` and `password` to create a session, and then access securied resource with session.
+
+* Token Authentication
+
+First try to get token with api `/api/users/get_auth_token/` with POST method and specified user information
+
+```
+url: <http://<hostname:portname>/api/users/get_auth_token/
+
+request headers = {"Content-Type":"application/json"}
+method : POST
+data = {"username":"***", "password":"*****"}
+```
+
+then you will get a token of specific user if exists, like below
+```
+{"token":"36a11406f9f90dd413500b0bad0b90bebd6f1710"}
+```
+after obtain `token`, you can use this token to retrieve protected information, take get user list information by api `/api/users/` with token in request headers
+```
+url: <http://<hostname:portname>/api/users/
+headers: {"Authorization": "Token 36a11406f9f90dd413500b0bad0b90bebd6f1710"}
+method: GET
+```
+
+* Json Web Token(JWT)
+
+In this mode, you can post to `/api/auth/token/` with your `username` and `password` to get a token, and then access securied resource with the token.
+Refer to below example:
+```
+curl -X POST -d "username=Frankin&password=W@e3r4t5" http://127.0.0.1:8000/api/auth/token/
+
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImNmZSIsInVzZXJfaWQiOjEsImVtYWlsIjoiIiwiZXhwIjoxNDYxOTY1ODI5fQ.OTX7CZFZqxhaUnU9Da13Ebh9FY_bHMeCF1ypr9hXjWw
+
+curl -H "Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImNmZSIsInVzZXJfaWQiOjEsImVtYWlsIjoiIiwiZXhwIjoxNDYxOTY1ODI5fQ.OTX7CZFZqxhaUnU9Da13Ebh9FY_bHMeCF1ypr9hXjWw
+" http://127.0.0.1:8000/api/users/
+```
+
+## Register, get token and retrieve protected information with token (Python example)
+Python code
+```
+from django.test import TestCase
+import requests,json
+
+def printJson(json_obj):
+    print(json.dumps(json_obj, indent=4, sort_keys=True))
+
+user_info = {
+    'username':'frankin5',
+    'password':'q1w2e3r4',
+    'email':'zhiyongf@126.com',
+    'email2':'zhiyongf@126.com'
+}
+
+base = 'http://localhost:8080'
+list_users = '{0}/api/users/'.format(base)
+login_url = '{0}/api/users/login/'.format(base)
+register_url = '{0}/api/users/register/'.format(base)
+
+get_auth_token_url = '{0}/api/users/get_auth_token/'.format(base)
+
+print('--------- Try to get users without authentication ------------')
+response = requests.get(list_users)
+print(response.status_code)
+printJson(response.json())
+
+
+print('------------- Try to reister a user  -------------')
+headers = {
+    'Content-Type': 'application/json'
+}
+response = requests.post(register_url, json=user_info)
+
+print('-------- try to get token of the specific user ----------')
+user_login = {
+    'username': user_info.get('username'),
+    'password': user_info.get('password')
+}
+
+res = requests.post(get_auth_token_url, json=user_login)
+print(res.status_code)
+printJson(res.json())
+token = res.json().get('token', None)
+print('Token: {0}'.format(token))
+
+print('------- Get user list again with token in request header ---------')
+headers2 = {
+    'Authorization': 'Token {0}'.format(token)
+}
+response2 = requests.get(list_users, headers=headers2)
+print(response2.status_code)
+printJson(response2.json())
+```
+Output
+```
+-------- Try to get users without authentication ------------
+403
+{
+    "detail": "Authentication credentials were not provided."
+}
+------------- Try to reister a user  -------------
+-------- try to get token of the specific user ----------
+200
+{
+    "token": "36a11406f9f90dd413500b0bad0b90bebd6f1710"
+}
+Token: 36a11406f9f90dd413500b0bad0b90bebd6f1710
+------- Get user list again with token in request header ---------
+200
+[
+    {
+        "email": "fuzhiyong@126.com",
+        "username": "Frankin"
+    },
+    {
+        "email": "lixiaobo@163.com",
+        "username": "Alex"
+    },
+    {
+        "email": "fuzhiyong@gmail.com",
+       "username": "admin"
+    },
+    {
+        "email": "zhiyongf@126.com",
+        "username": "frankin5"
+    }
+
+```

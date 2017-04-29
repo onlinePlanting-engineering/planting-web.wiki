@@ -1,4 +1,4 @@
-authentication modes are supported:
+## authentication modes are supported:
 
 * Session (Disabled, due to conflict with TokenAuthentication)
 

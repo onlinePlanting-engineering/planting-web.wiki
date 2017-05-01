@@ -50,10 +50,8 @@ def printJson(json_obj):
     print(json.dumps(json_obj, indent=4, sort_keys=True))
 
 user_info = {
-    'username':'frankin5',
+    'username':'18082371886',
     'password':'q1w2e3r4',
-    'email':'zhiyongf@126.com',
-    'email2':'zhiyongf@126.com'
 }
 
 base = 'http://localhost:8080'

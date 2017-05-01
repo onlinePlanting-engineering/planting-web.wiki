@@ -142,3 +142,60 @@ HTTP response:
 ```
 {"detail":"password update succeed","status_code":200}
 ```
+
+## Update user profile after login
+
+First, you need to login to obtain token
+```
+Login API: /api/users/login/
+Method: POST
+Headers: {"Content-Type":"application/json"}
+Data: {"username":"PHONE_NUMBER", "password":"***"}
+```
+
+Login success, you will get below response
+```
+{
+    "token": "36a11406f9f90dd413500b0bad0b90bebd6f1710"
+}
+```
+
+Then, you can get and update user profile, the <USER_ID> can be fetched by get current user info api `/api/users/user_info/`
+
+```
+get current user's info api: /api/users/user_info/
+Method: GET
+Request Headers: {"Authentication":"Token <TOKEN>"}
+```
+User information as below:
+```
+{  
+   "status_code":200,
+   "data":{  
+      "id":17,
+      "username":"18082371886",
+      "profile":{  
+         "nickname":"icnbrave",
+         "gender":1,
+         "addr":"浙江 宁波",
+         "img_heading":"/media/user_17/f895b602bb5e4e229376bbed4f349914.png"
+      }
+   }
+}
+```
+
+```
+API: /api/users/<USER_ID>/
+method: PUT, GET
+request header: {"Content-Type":"multipart/form-data", "Authentication" : "Token <TOKEN>"
+data: 
+{
+	"username":"phone number",
+	"profile": {
+		"nickname": "张三",
+		"addr":"宁波，***",
+		"gender": 0, // 0-unknown, 1-male, 2-female, 3-others
+		"img_heading": ImageType // 上传本地头像图片
+	}
+}
+```

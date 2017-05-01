@@ -184,6 +184,8 @@ User information as below:
 }
 ```
 
+Start update user profile:
+
 ```
 API: /api/users/<USER_ID>/
 method: PUT, GET

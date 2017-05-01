@@ -79,7 +79,7 @@ user_login = {
     'password': user_info.get('password')
 }
 
-res = requests.post(get_auth_token_url, json=user_login)
+res = requests.post(login_url, json=user_login)
 print(res.status_code)
 printJson(res.json())
 token = res.json().get('token', None)
@@ -127,4 +127,18 @@ Token: 36a11406f9f90dd413500b0bad0b90bebd6f1710
         "username": "frankin5"
     }
 
+```
+
+## How to reset password for specific user:
+
+HTTP request:
+```
+api: /api/users/reset_password/
+HTTP Method: PUT
+HTTP Header: Accept: application/json
+PUT data: {"username":"18082371187", "password":"q1w2e3r4"}
+```
+HTTP response:
+```
+{"detail":"password update succeed","status_code":200}
 ```

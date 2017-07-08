@@ -1,4 +1,4 @@
-> Upload common image, it is not required to bing any image group, which is used to upload single image, and return image link for rich editor usage.
+Upload **common image**, it is not required to bind any image group, which is used to upload single image, and return image link for rich editor usage.
 
 ```
 API: /api/common/images/

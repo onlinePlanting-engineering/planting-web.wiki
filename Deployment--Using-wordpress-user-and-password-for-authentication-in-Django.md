@@ -87,14 +87,19 @@ POST Body: name: "农场图片"， desc: "图片描述", img: file type
 ```
 
 ### Screen Shots:
+- Django Admin UI
 ![Django Admin UI](https://raw.githubusercontent.com/onlinePlanting-engineering/docs/master/imgs/Django-admin-ui.png)
 
+- WP Admin UI
 ![WP Admin UI](https://github.com/onlinePlanting-engineering/docs/blob/master/imgs/wp-ui.png)
 
+- Django Token API
 ![Django Token API](https://github.com/onlinePlanting-engineering/docs/blob/master/imgs/django-token-api.png)
 
+- WP Token API
 ![WP Token API](https://github.com/onlinePlanting-engineering/docs/blob/master/imgs/wp-token-api.png)
 
+- Django Upload Image API
 ![Django Upload Image API](https://github.com/onlinePlanting-engineering/docs/blob/master/imgs/django-common-image-upload-api.png)
 
 ![WP post create](https://github.com/onlinePlanting-engineering/docs/blob/master/imgs/wp-post-create.png)
